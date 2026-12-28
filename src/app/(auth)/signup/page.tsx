@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 
 import { UserAuthForm } from "./user-auth-form";
 
-function Page(): JSX.Element {
+function Page(): React.JSX.Element {
   return (
     <>
       <div className="container relative grid h-screen flex-col items-center justify-center sm:grid md:grid lg:max-w-none lg:grid-cols-2 lg:px-0">
