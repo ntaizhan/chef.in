@@ -7,9 +7,9 @@ import NotFound404 from "@/components/404-not-found";
 export default async function Page({
   params,
 }: {
-  params: { recipe_id: string };
+  params: Promise<{ recipe_id: string }>;
 }) {
-  const { recipe_id } = params;
+  const { recipe_id } = await params;
 
   const recipe: any = await getDocument("recipes", recipe_id);
 

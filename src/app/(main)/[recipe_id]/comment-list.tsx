@@ -1,7 +1,7 @@
 import getComments from "@/firebase/firestore/getComments";
 import Comment from "./comment";
 
-export default async function ({ recipeId }: { recipeId: any }) {
+export default async function CommentList({ recipeId }: { recipeId: any }) {
   const comments: any = await getComments(recipeId);
   console.log(comments);
 
@@ -12,8 +12,8 @@ export default async function ({ recipeId }: { recipeId: any }) {
           Comments
         </h2>
         <div className="mt-6 space-y-6">
-          {comments.map((comment: object) => {
-            return <Comment comment={comment} />;
+          {comments.map((comment: object, index: number) => {
+            return <Comment key={index} comment={comment} />;
           })}
         </div>
       </div>
